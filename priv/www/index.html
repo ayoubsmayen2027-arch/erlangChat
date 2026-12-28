@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureChat — chiffrement RSA de bout en bout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔐 SecureChat</h1>
+  <div id="whoami" hidden><span id="me"></span> <button id="logout" class="ghost">Déconnexion</button></div>
+</header>
+
+<main>
+  <section id="auth" class="narrow">
+    <h2 id="auth-title">Connexion</h2>
+    <form id="auth-form" autocomplete="on">
+      <input id="username" placeholder="Nom d'utilisateur (a-z, 0-9, _)" pattern="[a-z0-9_]{3,20}" required autocomplete="username">
+      <input id="password" type="password" placeholder="Mot de passe (10+ caractères)" minlength="10" required autocomplete="current-password">
+      <button type="submit" id="auth-submit">Se connecter</button>
+      <button type="button" id="auth-toggle" class="ghost">Pas de compte ? S'inscrire</button>
+    </form>
+    <p class="hint">Votre mot de passe ne quitte jamais ce navigateur : seul un secret dérivé est envoyé, chiffré en RSA-OAEP.</p>
+  </section>
+
+  <section id="chat" hidden>
+    <aside>
+      <h2>Utilisateurs</h2>
+      <ul id="users"></ul>
+    </aside>
+    <div class="conv">
+      <h2 id="peer">Choisissez un utilisateur</h2>
+      <ul id="messages"></ul>
+      <form id="send-form">
+        <input id="text" placeholder="Message chiffré de bout en bout…" maxlength="2000" autocomplete="off" disabled>
+        <button type="submit" id="send" disabled>Envoyer</button>
+      </form>
+    </div>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+
+<footer>
+  Empreinte RSA du serveur : <code id="fp">…</code>
+  <span>— comparez-la avec celle affichée dans la console Erlang.</span>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

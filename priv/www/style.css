@@ -1,0 +1,26 @@
+:root { --bg:#0f172a; --card:#1e293b; --card2:#2b3a52; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --bad:#f87171; --ok:#4ade80; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui, Arial, sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+[hidden] { display:none !important; }
+header { display:flex; justify-content:space-between; align-items:center; padding:14px 22px; background:var(--card); }
+h1 { margin:0; font-size:1.25rem; } h2 { margin:0 0 12px; font-size:1rem; color:var(--accent); }
+main { flex:1; width:100%; max-width:980px; margin:0 auto; padding:16px; }
+section { background:var(--card); border-radius:12px; padding:18px; }
+.narrow { max-width:400px; margin:40px auto 0; }
+form { display:flex; gap:8px; flex-wrap:wrap; }
+#auth-form { flex-direction:column; }
+input { flex:1; min-width:150px; padding:11px; border-radius:8px; border:1px solid #475569; background:#0b1222; color:var(--text); }
+button { padding:11px 16px; border:0; border-radius:8px; background:var(--accent); color:#06263a; font-weight:700; cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; } button.ghost { background:transparent; color:var(--muted); border:1px solid #475569; }
+#chat { display:grid; grid-template-columns:200px 1fr; gap:16px; }
+@media (max-width:640px) { #chat { grid-template-columns:1fr; } }
+aside ul { list-style:none; margin:0; padding:0; } aside li { padding:9px 10px; border-radius:8px; cursor:pointer; }
+aside li:hover { background:var(--card2); } aside li.active { background:var(--accent); color:#06263a; font-weight:700; }
+.conv { display:flex; flex-direction:column; min-height:380px; }
+#messages { list-style:none; margin:0 0 12px; padding:0; flex:1; max-height:50vh; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+#messages li { max-width:80%; padding:8px 12px; border-radius:12px; background:var(--card2); word-break:break-word; }
+#messages li.mine { align-self:flex-end; background:#075985; }
+#messages li small { display:block; color:var(--muted); font-size:.7rem; margin-top:3px; }
+#messages li.bad { color:var(--bad); font-style:italic; }
+.hint { color:var(--muted); font-size:.82rem; } #status { min-height:1.4em; text-align:center; color:var(--bad); } #status.ok { color:var(--ok); }
+footer { text-align:center; color:var(--muted); font-size:.8rem; padding:14px; } footer code { color:var(--accent); }

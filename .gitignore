@@ -1,0 +1,4 @@
+ebin/*.beam
+data/
+certs/*.pem
+erl_crash.dump
